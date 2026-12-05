@@ -1,0 +1,247 @@
+/* ── faixa final (CTA) ── */
+.fc {
+  position: relative;
+  padding: clamp(80px, 10vw, 150px) 0;
+  background: var(--brand);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.fc__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.fc__title {
+  max-width: 15ch;
+  font-size: clamp(40px, 6.6vw, 112px);
+  line-height: 0.92;
+}
+
+.fc__title em {
+  color: var(--accent);
+}
+
+.fc__seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(170px, 17vw, 240px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  transition: background 0.4s;
+}
+
+@media (hover: hover) {
+  .fc__seal:hover {
+    background: var(--wa);
+    color: #062b14;
+  }
+}
+
+.fc__seal-text {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spin 16s linear infinite;
+}
+
+.fc__seal-text text {
+  fill: currentColor;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 1px;
+}
+
+.fc__seal-core {
+  display: grid;
+  place-items: center;
+  width: 44%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--wa);
+  color: #062b14;
+  transition: transform 0.5s var(--ease-apple);
+}
+
+@media (hover: hover) {
+  .fc__seal:hover .fc__seal-core {
+    transform: scale(1.12) rotate(-12deg);
+    background: var(--ink);
+    color: var(--wa);
+  }
+}
+
+/* ── rodapé ── */
+.ft__main {
+  position: relative;
+  padding: clamp(60px, 7vw, 100px) 0 calc(28px + var(--dock));
+  background: var(--brand);
+  color: rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+}
+
+.ft__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+  gap: 40px;
+}
+
+.ft__logo {
+  width: 220px;
+  height: auto;
+}
+
+.ft__brand p {
+  margin-top: 18px;
+  max-width: 30ch;
+}
+
+.ft__social {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ft__social a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px var(--line-dark);
+  color: var(--white);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+@media (hover: hover) {
+  .ft__social a:hover {
+    background: var(--accent);
+    box-shadow: none;
+  }
+}
+
+.ft__col {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.ft__col h3 {
+  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ft__col a {
+  width: fit-content;
+  transition: color 0.3s;
+}
+
+@media (hover: hover) {
+  .ft__col a:hover {
+    color: var(--white);
+  }
+}
+
+.ft__line {
+  display: flex;
+  gap: 10px;
+  line-height: 1.45;
+}
+
+.ft__line svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.ft__hour {
+  display: block;
+}
+
+.ft__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.ft__giant {
+  margin: clamp(50px, 7vw, 90px) 0 10px;
+  /* "Breno Bike" mede ~7,9em nesse corte: 11,6vw ocupa ~92% da largura */
+  font-size: 11.6vw;
+  line-height: 0.8;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--white);
+  overflow: hidden;
+  letter-spacing: -0.03em;
+}
+
+.ft__char {
+  display: inline-block;
+}
+
+.ft__giant-b {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.ft__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line-dark);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@media (max-width: 1000px) {
+  .ft__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ft__brand {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .fc__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .fc__seal {
+    align-self: flex-end;
+  }
+  .ft__bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .ft__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+  .ft__grid > .ft__col:last-child {
+    grid-column: span 2;
+  }
+  .ft__giant {
+    font-size: 11.4vw;
+  }
+}

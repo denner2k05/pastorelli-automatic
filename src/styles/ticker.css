@@ -1,0 +1,85 @@
+.tick {
+  position: relative;
+  z-index: 5;
+  height: clamp(150px, 20vw, 230px);
+  margin: -4px 0 0;
+  overflow: hidden;
+  background: var(--paper);
+  display: grid;
+  place-items: center;
+}
+
+.tick__row {
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  overflow: hidden;
+  padding: clamp(12px, 1.4vw, 20px) 0;
+}
+
+.tick__row--a {
+  background: var(--accent);
+  color: var(--white);
+  transform: rotate(-3.2deg);
+  z-index: 2;
+  box-shadow: 0 20px 40px -20px rgba(232, 93, 4, 0.6);
+}
+
+.tick__row--b {
+  background: var(--ink);
+  color: var(--white);
+  transform: rotate(2.4deg);
+}
+
+.tick__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.tick__group {
+  display: flex;
+  flex: none;
+}
+
+.tick__item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(18px, 2vw, 34px);
+  padding-right: clamp(18px, 2vw, 34px);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(22px, 3.2vw, 46px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tick__row--a .tick__item:nth-child(even) {
+  font-style: italic;
+  color: var(--ink);
+}
+
+.tick__row--b .tick__item {
+  font-size: clamp(16px, 2vw, 28px);
+  font-weight: 800;
+}
+
+.tick__row--b .tick__item:nth-child(odd) {
+  color: var(--accent);
+}
+
+.tick__ring {
+  width: 0.9em;
+  height: 0.9em;
+  color: currentColor;
+  --ring-hole: var(--accent);
+  animation: spin 6s linear infinite;
+}
+
+.tick__row--b .tick__ring {
+  --ring-hole: var(--ink);
+  color: var(--white);
+}

@@ -1,0 +1,183 @@
+.ws {
+  padding: clamp(90px, 12vw, 170px) 0;
+  background: var(--paper);
+}
+
+.ws__head {
+  display: grid;
+  gap: 18px;
+  margin-bottom: clamp(30px, 4vw, 56px);
+}
+
+.ws__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(220px, 21vw, 300px);
+  gap: clamp(10px, 1.2vw, 18px);
+}
+
+.ws__tile {
+  --sx: -999px;
+  --sy: -999px;
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--graphite);
+  color: var(--white);
+  isolation: isolate;
+}
+
+.ws__tile--big {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.ws__tile--tall {
+  grid-row: span 2;
+}
+
+.ws__tile--wide {
+  grid-column: span 2;
+}
+
+.ws__tile > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease-apple);
+}
+
+@media (hover: hover) {
+  .ws__tile:hover > img {
+    scale: 1.06;
+  }
+}
+
+.ws__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.82));
+}
+
+/* luz que segue o mouse pelas bordas */
+.ws__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1.5px;
+  background: radial-gradient(220px circle at var(--sx) var(--sy), var(--accent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.ws__txt {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.ws__k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ws__txt h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 120%;
+  font-variation-settings: "wdth" 120;
+  font-size: clamp(18px, 1.55vw, 28px);
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.ws__tile--tall .ws__txt h3,
+.ws__tile--wide .ws__txt h3,
+.ws__tile--cta .ws__txt h3 {
+  font-size: clamp(22px, 2vw, 34px);
+}
+
+.ws__tile--big .ws__txt h3 {
+  font-size: clamp(30px, 3.6vw, 58px);
+}
+
+.ws__txt p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 40ch;
+}
+
+.ws__tile--cta {
+  background: var(--ink);
+}
+
+.ws__tile--cta .ws__txt {
+  top: 22px;
+  align-content: end;
+}
+
+.ws__tile--cta .btn {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.ws__icons {
+  display: flex;
+  gap: 10px;
+  color: var(--accent);
+  margin-bottom: auto;
+}
+
+@media (max-width: 1100px) {
+  .ws__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ws__tile--tall {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .ws__grid {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 200px;
+    gap: 10px;
+  }
+  .ws__tile--big {
+    grid-column: span 2;
+    grid-row: span 1;
+    min-height: 300px;
+  }
+  .ws__tile--wide,
+  .ws__tile--tall,
+  .ws__tile--cta {
+    grid-column: span 2;
+  }
+  .ws__tile--cta {
+    min-height: 260px;
+  }
+  .ws__txt {
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+  }
+  .ws__tile:not(.ws__tile--big):not(.ws__tile--wide):not(.ws__tile--cta) .ws__txt p {
+    display: none;
+  }
+  .ws__txt h3 {
+    font-size: 20px;
+  }
+}

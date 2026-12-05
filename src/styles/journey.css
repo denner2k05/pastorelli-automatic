@@ -1,0 +1,171 @@
+.jr {
+  position: relative;
+  height: 320vh;
+  background: var(--paper);
+}
+
+.jr__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.jr__card {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: inset(24% 33% 24% 33% round 28px);
+  will-change: clip-path;
+}
+
+.jr__card picture,
+.jr__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.jr__img {
+  object-fit: cover;
+  object-position: 50% 45%;
+  transform-origin: 50% 55%;
+}
+
+.jr__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.1) 35%, rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.88) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 65%);
+  opacity: 0.05;
+}
+
+.jr__words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36vw;
+  pointer-events: none;
+  font-size: clamp(36px, 6vw, 112px);
+}
+
+.jr__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.jr__word--l {
+  text-align: right;
+}
+
+.jr__word--r {
+  color: var(--accent);
+}
+
+.jr__content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(6vh + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 18px;
+  color: var(--white);
+}
+
+.jr__title {
+  font-size: clamp(44px, 7.4vw, 124px);
+  max-width: 12ch;
+}
+
+.jr__title em {
+  color: var(--accent);
+}
+
+.jr__text {
+  max-width: 50ch;
+  font-size: clamp(15px, 1.2vw, 18px);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.jr__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.jr__info > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jr__info svg {
+  color: var(--accent);
+  flex: none;
+}
+
+.jr__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .jr {
+    height: 300vh;
+  }
+  .jr__card {
+    clip-path: inset(30% 12% 30% 12% round 22px);
+  }
+  .jr__words {
+    flex-direction: column;
+    gap: 44svh;
+    font-size: clamp(40px, 13vw, 72px);
+  }
+  .jr__word--l {
+    text-align: center;
+  }
+  .jr__content {
+    bottom: calc(var(--dock) + 10px);
+    gap: 12px;
+  }
+  .jr__info {
+    flex-direction: column;
+    font-size: 13px;
+  }
+  .jr__actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .jr__actions .btn {
+    width: 100%;
+    height: 48px;
+  }
+  .jr__title {
+    font-size: clamp(38px, 11vw, 64px);
+  }
+  .jr__text {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr {
+    height: auto;
+  }
+  .jr__pin {
+    position: relative;
+  }
+  .jr__scrim {
+    opacity: 1;
+  }
+}

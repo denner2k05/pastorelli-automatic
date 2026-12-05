@@ -1,0 +1,36 @@
+BRENO BIKE SHOP
+===============
+
+O QUE É
+Site + catálogo online de loja de bikes elétricas, scooters e MTB.
+
+Seções principais:
+Abertura, manifesto, modos de pedalada, raio-x da bike, linha de produtos, catálogo, oficina, comunidade, perguntas frequentes e rodapé. Tem carrinho que envia o pedido pelo WhatsApp.
+
+
+COMO RODAR NO SEU COMPUTADOR
+Você precisa ter o Node.js instalado (https://nodejs.org, versão LTS).
+
+1. Abra o terminal dentro desta pasta.
+2. Digite o comando abaixo e espere terminar (só precisa na primeira vez):
+
+      npm install
+
+3. Depois digite:
+
+      npm run dev
+
+4. Abra o navegador no endereço:
+
+      http://localhost:3000
+
+Para parar o site, volte no terminal e aperte Ctrl + C.
+
+
+COMO USAR NO MÉTODO CODE FLOW
+1. Copie o caminho desta pasta:
+   - Windows: clique com o botão direito na pasta e escolha
+     "Copiar como caminho".
+   - Mac: clique com o botão direito na pasta, segure a tecla Option
+     e escolha "Copiar ... como Nome do Caminho".
+2. Cole esse caminho na parte de PROJETOS do prompt do Code Flow.
